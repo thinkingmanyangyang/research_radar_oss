@@ -1,85 +1,75 @@
 # Agent Working Rules
 
-This repository is a compact harness for repeatable research idea mining.
+Research Radar is a compact harness for repeatable research idea mining.
 
-Design intent: keep the workflow small, stable, easy to learn, and easy to
-iterate.
+Read this file when an AI agent is operating inside the repository.
 
-## Start Every Session
+## Session Start
 
-1. Read `README.md`.
-2. Run `python scripts/verify.py`.
-3. Run `python scripts/cache_tool.py init`.
-4. Read `docs/STARTUP_AND_CONTINUITY.md`.
-5. Read `docs/SCHEDULED_RUNS.md`.
-6. Read `docs/CACHE_AND_RUN_CHECKS.md`.
-7. Read `docs/AGENT_PROMPTS.md` when starting from a copied prompt.
-8. Read `docs/OPERATING_MANUAL.md`.
-9. Read `progress.md`.
-10. Read `feature_list.json`.
-11. If running a research task, follow `workflows/research_run.md`.
-12. Use `config/research_directions.yaml` for concrete research directions.
-13. Use `config/paper_preferences.yaml` for preferred idea and paper shapes.
-14. Before reporting framework changes as complete, run `python scripts/verify.py`.
+1. Run `python scripts/verify.py`.
+2. Run `python scripts/cache_tool.py init`.
+3. Read `README.md`.
+4. Read `workflows/research_run.md` before any research run.
+5. Read `config/research_directions.yaml`, `config/paper_preferences.yaml`,
+   `config/source_list.yaml`, and `config/policy.md`.
+6. Use `docs/AGENT_PROMPTS.md` when the user wants a copy-paste startup prompt.
 
 ## Scope Boundary
 
 - Work only inside this project repository.
-- Runtime research outputs belong in ignored versioned run folders under `runs/YYYY_MM_DD/vN/`.
+- Do not read or write files outside this repository unless the user explicitly
+  asks for a separate project-level operation.
+- Runtime research outputs belong in ignored versioned run folders under
+  `runs/YYYY_MM_DD/vN/`.
 - Cross-run cache files belong in ignored `cache/`.
-- Framework files, templates, policies, workflows, scripts, and docs should be tracked by Git.
-- Per-run continuity state belongs in `runs/YYYY_MM_DD/vN/RUN_STATE.md` and is ignored by Git.
+- Do not commit or track `runs/`, `cache/`, or `sources/raw/`.
 
-## Permissions
+## Research Run Rules
 
-Within this repository, agents may:
+Every research run must:
 
-- read and write framework files;
-- create runtime run folders;
-- search the web for research sources when the task requests source scanning;
-- create source cards, idea cards, debates, rankings, and main docs;
-- use `scripts/cache_tool.py` for source and idea deduplication;
-- use `scripts/scheduled_guard.py` to prevent overlapping scheduled runs;
-- use `python scripts/prepare_run.py --scheduled --json` to allocate scheduled run directories;
-- use `scripts/check_run.py` to validate completed run artifacts;
-- revise workflow, policy, templates, and docs when doing so improves the harness;
-- run verification scripts and non-destructive local commands.
-
-Do not operate on files outside this repository.
-
-## Completion Rules
-
-- Update `progress.md` for framework changes.
-- Add durable lessons to `lessons.md` when useful.
-- Run `python scripts/verify.py`.
-- Summarize verification evidence in the final response.
-
-## Persistence Rules
-
-- Do not stop a research run before the requested task is complete unless a hard blocker prevents progress.
-- If a pause is unavoidable, first update `runs/YYYY_MM_DD/vN/RUN_STATE.md` with the current phase, completed work, blockers, and next actions.
-- Keep `runs/YYYY_MM_DD/vN/main_doc.md` usable as the latest human-readable summary throughout long runs.
-- On resume, continue from `RUN_STATE.md`; do not restart completed phases.
-
-## Research Run Rule
-
-Every research run must end with:
+1. Allocate a run directory with `scripts/prepare_run.py`.
+2. Use that run directory for every artifact.
+3. Follow `workflows/research_run.md`.
+4. Keep intermediate artifacts English by default.
+5. Write `main_doc.md` before `main_doc_zh.md`.
+6. End with:
 
 ```text
 runs/YYYY_MM_DD/vN/main_doc.md
 runs/YYYY_MM_DD/vN/main_doc_zh.md
 ```
 
-Before delivery, completed research runs should pass:
+Completed research runs should pass:
 
 ```text
 python scripts/check_run.py runs/YYYY_MM_DD/vN
 ```
 
-`check_run.py` is a quality gate, not only a quantity counter. It rejects
-repeated source-card paragraphs, generic idea hardening, interchangeable debate
-roles, repeated final-proposal text, excessive English in `main_doc_zh.md`, and
-run-local scripts that batch-generate research content.
+## Persistence Rules
 
-Intermediate artifacts should be English by default. Create `main_doc_zh.md`
-only after the full workflow and `main_doc.md` are complete.
+- Do not stop a research run before the requested task is complete unless a hard
+  blocker prevents progress.
+- If a pause is unavoidable, update `runs/YYYY_MM_DD/vN/RUN_STATE.md` with the
+  current phase, completed work, blockers, and next actions.
+- On resume, continue from `RUN_STATE.md`; do not restart completed phases.
+
+## Quality Rules
+
+`check_run.py` is a quality gate, not only a quantity counter. It rejects:
+
+- repeated source-card paragraphs;
+- generic idea hardening;
+- interchangeable debate roles;
+- repeated final-proposal text;
+- excessive English in `main_doc_zh.md`;
+- run-local scripts that batch-generate research substance.
+
+## Framework Change Rules
+
+When changing the framework itself:
+
+1. Keep edits small and easy to explain.
+2. Update docs only where the user-facing behavior changes.
+3. Run `python scripts/verify.py`.
+4. Report the verification result.

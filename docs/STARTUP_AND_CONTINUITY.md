@@ -162,7 +162,7 @@ Chinese final version rule:
 - Only operate inside this repository.
 - Use `runs/YYYY_MM_DD/vN/` as the only runtime output location.
 - Scheduled runs should allocate `v1` through `v8` with `python scripts/prepare_run.py --scheduled --json`.
-- Scheduled Codex jobs should use `python scripts/scheduled_guard.py acquire --json` before allocation and release it at the end to avoid overlapping 3-hour triggers.
+- Scheduled agent jobs should use `python scripts/scheduled_guard.py acquire --json` before allocation and release it at the end to avoid overlapping 3-hour triggers.
 - Use ignored `cache/` for cross-run source and idea deduplication.
 - Keep source scanning broad and final idea output preference-shaped.
 - Search sources from 2016 onward by default, with recent work dominant and older classics included selectively.
@@ -176,4 +176,4 @@ Chinese final version rule:
 - Final completed runs must include `main_doc.md` and `main_doc_zh.md`.
 - Final completed runs must pass `python scripts/check_run.py runs/YYYY_MM_DD/vN`.
 - Framework changes require `python scripts/verify.py` and a Git commit.
-- Use `docs/AGENT_PROMPTS.md` as the canonical prompt source for new Codex or Claude Code windows.
+- Use `docs/AGENT_PROMPTS.md` as the canonical prompt source for new agent windows.

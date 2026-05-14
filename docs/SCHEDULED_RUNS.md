@@ -1,7 +1,7 @@
 # Scheduled Runs
 
 This project supports scheduled research runs by allocating versioned run
-directories. It does not create an external OS, Codex, or Claude scheduler by
+directories. It does not create an external OS or agent scheduler by
 itself.
 
 ## Directory Contract
@@ -81,7 +81,7 @@ acceptance gate.
 The lock only protects version allocation. It does not lock the whole research
 run, because each version directory is independent.
 
-For an external scheduler such as Codex cron, also use the whole-run guard:
+For an external scheduler, also use the whole-run guard:
 
 ```text
 python scripts/scheduled_guard.py acquire --json

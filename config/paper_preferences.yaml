@@ -1,0 +1,94 @@
+version: 1
+updated: 2026-05-14
+
+# Configure what kinds of ideas and paper shapes should be preferred.
+# This file is intentionally generic for the open-source template.
+# Keep source scanning broad, then use this profile to rank and present ideas.
+
+quick_reference:
+  name: Configurable idea and paper preference profile
+  scope: open_source_example_defaults
+  operating_rule: wide_scan_narrow_output
+  ideal_shape: >
+    Pain point -> measurable property or failure mode -> minimal mechanism ->
+    smallest falsifying experiment -> evidence -> limitations -> next step.
+  use_this_file_when:
+    - generating idea candidates
+    - ranking idea candidates
+    - selecting ideas for debate
+    - writing final recommendations
+  do_not_use_this_file_to:
+    - hard-code a private research agenda
+    - block useful sources during broad scanning
+    - force every run toward the same topic cluster
+  top_preferences:
+    - clear pain point
+    - testable claim
+    - small first experiment
+    - explicit related-work boundary
+    - interpretable evidence
+    - natural ablations
+    - reusable insight
+  reject_fast_if:
+    - no falsifiable claim can be stated
+    - contribution is only a rename, wrapper, or summary
+    - first signal requires a large platform rewrite
+    - required evidence cannot be collected
+    - novelty cannot be separated from the baseline
+
+phase_rules:
+  source_scanning:
+    goal: breadth_first
+    scan_for:
+      - recent primary sources
+      - older foundations that clarify modern problems
+      - replications, critiques, implementations, and benchmarks
+      - practical pain points from papers, reports, repos, docs, or users
+    allow_sources_even_if:
+      - original experiment is expensive
+      - method is not directly implementable yet
+      - source mainly supplies contrast or negative evidence
+  idea_generation_and_output:
+    goal: preference_aware_ranking
+    rule: >
+      Final ideas and recommendations should follow this file, even when
+      source collection was intentionally broad.
+    required_for_strong_ideas:
+      - pain_point
+      - measurable_property_or_failure_mode
+      - non_obvious_insight
+      - smallest_experiment
+      - evidence_plan
+      - ablation_plan
+      - novelty_boundary
+      - limitations_or_unknowns
+
+positive_signals:
+  - concise mechanism or intervention point
+  - surprising claim or failure case
+  - clear naive baseline
+  - local or modest-compute first experiment
+  - inspectable traces, evidence, states, metrics, or model behavior
+  - ablations tied to the core claim
+  - close related work is easy to name
+  - follow-up work can reuse the idea pattern
+
+negative_patterns:
+  - id: generic_wrapper
+    reason: Adds a monitor, score, filter, gate, router, or dashboard without a deeper claim.
+  - id: benchmark_swap_only
+    reason: Only changes the dataset or benchmark without a mechanism.
+  - id: training_only_novelty
+    reason: Main contribution is training more or scaling more.
+  - id: unbounded_platform
+    reason: Requires building a large framework before the first signal.
+  - id: vague_prompting
+    reason: Relies on prompt wording without an evidence plan or ablation.
+
+decision_checklist:
+  - What exact property, failure mode, or mechanism is being tested?
+  - What is the smallest experiment that could falsify the idea?
+  - Which baseline would a reviewer expect?
+  - Which component carries the novelty?
+  - What evidence would make the result convincing?
+  - What is still unknown after the first experiment?

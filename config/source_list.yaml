@@ -1,0 +1,164 @@
+version: 1
+updated: 2026-05-14
+
+time_range_policy:
+  earliest_year: 2016
+  default_distribution:
+    recent_0_18_months: "55-65%"
+    mid_18_months_to_4_years: "20-30%"
+    older_2016_to_4_years_ago: "10-20%"
+  rationale:
+    - recent work should dominate because model behavior and baselines change quickly
+    - older work after 2016 can still provide reusable mechanisms and evaluation ideas
+    - older sources should be included when they clarify a modern pain point
+
+dedup_policy:
+  on_cache_hit:
+    - reuse cached notes instead of re-reading from scratch
+    - record the repeated encounter as an importance signal
+    - search for newer follow-ups, critiques, implementations, or adjacent sources
+  repeated_source_interpretation:
+    - repeated discovery can mean a source is central
+    - do not count repeated links as fresh coverage unless they add a new angle
+
+required_run_channels:
+  description: Each completed standard run should include at least one useful source from each channel.
+  raw_link_tags:
+    - "[arxiv]"
+    - "[acl]"
+    - "[emnlp]"
+    - "[iclr]"
+    - "[neurips]"
+    - "[icml]"
+  channels:
+    - id: arxiv
+      name: arXiv
+      minimum_per_run: 1
+    - id: acl
+      name: ACL Anthology / ACL
+      minimum_per_run: 1
+    - id: emnlp
+      name: ACL Anthology / EMNLP
+      minimum_per_run: 1
+    - id: iclr
+      name: ICLR / OpenReview
+      minimum_per_run: 1
+    - id: neurips
+      name: NeurIPS / OpenReview / Proceedings
+      minimum_per_run: 1
+    - id: icml
+      name: ICML / OpenReview / PMLR
+      minimum_per_run: 1
+
+web_search_sources:
+  - name: Google Search
+    url: https://www.google.com/search
+    use_for:
+      - broad discovery across papers, blogs, repos, benchmarks, and official reports
+      - finding project pages, code repositories, follow-ups, critiques, and replications
+      - checking whether a candidate idea has close prior art
+    note: >
+      Use search engines as discovery tools, then record the concrete primary
+      source URL in raw_links.md rather than the search-results page.
+
+paper_sources:
+  - name: arXiv cs.AI
+    url: https://arxiv.org/list/cs.AI/recent
+  - name: arXiv cs.CL
+    url: https://arxiv.org/list/cs.CL/recent
+  - name: arXiv cs.LG
+    url: https://arxiv.org/list/cs.LG/recent
+  - name: arXiv cs.CV
+    url: https://arxiv.org/list/cs.CV/recent
+  - name: arXiv cs.CR
+    url: https://arxiv.org/list/cs.CR/recent
+  - name: OpenReview
+    url: https://openreview.net/
+  - name: ACL Anthology
+    url: https://aclanthology.org/
+  - name: Papers with Code
+    url: https://paperswithcode.com/
+
+conference_sources:
+  nlp_llm:
+    - name: ACL Anthology - ACL
+      channel_tag: acl
+      url: https://aclanthology.org/venues/acl/
+    - name: ACL Anthology - EMNLP
+      channel_tag: emnlp
+      url: https://aclanthology.org/venues/emnlp/
+    - name: ACL Anthology - Findings
+      url: https://aclanthology.org/venues/findings/
+    - name: TACL
+      url: https://transacl.org/
+  ml_rl_agent:
+    - name: ICLR OpenReview
+      channel_tag: iclr
+      url: https://openreview.net/group?id=ICLR.cc
+    - name: NeurIPS OpenReview
+      channel_tag: neurips
+      url: https://openreview.net/group?id=NeurIPS.cc
+    - name: NeurIPS Proceedings
+      channel_tag: neurips
+      url: https://proceedings.neurips.cc/
+    - name: ICML OpenReview
+      channel_tag: icml
+      url: https://openreview.net/group?id=ICML.cc
+    - name: ICML / PMLR
+      channel_tag: icml
+      url: https://proceedings.mlr.press/
+  retrieval_search:
+    - name: SIGIR
+      url: https://sigir.org/
+    - name: CIKM
+      url: https://www.cikmconference.org/
+    - name: The Web Conference
+      url: https://www2026.thewebconf.org/
+  multimodal_vision:
+    - name: CVPR
+      url: https://cvpr.thecvf.com/
+    - name: ICCV
+      url: https://iccv.thecvf.com/
+    - name: ECCV
+      url: https://eccv.ecva.net/
+  safety_security:
+    - name: USENIX Security
+      url: https://www.usenix.org/conferences/byname/108
+    - name: IEEE Symposium on Security and Privacy
+      url: https://www.ieee-security.org/
+    - name: ACM CCS
+      url: https://www.sigsac.org/ccs.html
+  systems_infra:
+    - name: MLSys
+      url: https://mlsys.org/
+    - name: OSDI
+      url: https://www.usenix.org/conferences/byname/179
+    - name: SOSP
+      url: https://sigops.org/s/conferences/sosp/
+
+official_reports:
+  - name: Official AI lab reports
+    guidance: Add lab report pages relevant to your project.
+  - name: Project and benchmark documentation
+    guidance: Add primary project pages, benchmark docs, and release notes.
+
+engineering_sources:
+  - name: GitHub Trending
+    url: https://github.com/trending
+  - name: Hugging Face Papers
+    url: https://huggingface.co/papers
+  - name: Hugging Face Models
+    url: https://huggingface.co/models
+
+scan_policy:
+  include:
+    - official technical reports
+    - high-signal technical blogs
+    - accepted or under-review conference papers
+    - widely adopted open-source repos
+    - reproducible benchmark artifacts
+    - useful older work from 2016 onward
+  exclude:
+    - marketing posts with no technical details
+    - duplicate reposts
+    - speculative social posts without source material

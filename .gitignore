@@ -1,0 +1,36 @@
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environment files
+.env
+.env.*
+*.local
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+tmp/
+/cache/
+
+# Runtime research outputs
+/runs/
+
+# Optional fetched resources
+/sources/raw/
+
+# Large research artifacts
+*.pdf
+*.zip
+*.tar
+*.tar.gz
+*.parquet
+*.jsonl
+*.pt
+*.pth
+*.safetensors
+*.ckpt

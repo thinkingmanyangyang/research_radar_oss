@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "features": [
+    {
+      "id": "F001",
+      "category": "entry",
+      "priority": 1,
+      "description": "Provide a short agent entry point.",
+      "acceptance": [
+        "AGENTS.md exists",
+        "README.md exists",
+        "docs/OPERATING_MANUAL.md exists"
+      ],
+      "verification": "python scripts/verify.py",
+      "passes": true
+    },
+    {
+      "id": "F002",
+      "category": "workflow",
+      "priority": 1,
+      "description": "Provide one stable research-run workflow.",
+      "acceptance": [
+        "workflows/research_run.md exists",
+        "config/policy.md exists",
+        "config/source_list.yaml exists",
+        "config/research_directions.yaml exists",
+        "config/paper_preferences.yaml exists",
+        "filtered candidates require closest related works before debate",
+        "idea hardening rejects shallow generic wrappers",
+        "top final ideas include motivation, related-work boundary, method, benefits, execution plan, metrics, and pseudocode"
+      ],
+      "verification": "python scripts/verify.py",
+      "passes": true
+    },
+    {
+      "id": "F003",
+      "category": "templates",
+      "priority": 1,
+      "description": "Provide templates for run state, source cards, idea cards, debates, and main docs.",
+      "acceptance": [
+        "templates/run_state.md exists",
+        "templates/source_card.md exists",
+        "templates/idea_card.md exists",
+        "templates/debate_summary.md exists",
+        "templates/main_doc_template.md exists",
+        "templates/main_doc_zh_template.md exists"
+      ],
+      "verification": "python scripts/verify.py",
+      "passes": true
+    },
+    {
+      "id": "F004",
+      "category": "runtime",
+      "priority": 1,
+      "description": "Ignore generated run artifacts and cache files.",
+      "acceptance": [
+        ".gitignore exists",
+        "runs/ is ignored",
+        "cache/ is ignored",
+        "sources/raw/ is ignored"
+      ],
+      "verification": "python scripts/verify.py",
+      "passes": true
+    },
+    {
+      "id": "F005",
+      "category": "quality",
+      "priority": 1,
+      "description": "Provide lightweight verification and completed-run checks.",
+      "acceptance": [
+        "scripts/verify.py exists",
+        "scripts/check_run.py exists",
+        "scripts/cache_tool.py exists",
+        "scripts/prepare_run.py exists",
+        "scripts/scheduled_guard.py exists"
+      ],
+      "verification": "python scripts/verify.py",
+      "passes": true
+    }
+  ]
+}

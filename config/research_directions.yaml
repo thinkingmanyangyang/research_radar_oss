@@ -1,0 +1,35 @@
+version: 1
+updated: 2026-05-14
+
+# Configure the research directions for a run.
+# This open-source template ships with neutral examples only.
+# Replace these entries before using the radar for serious project work.
+
+active_directions:
+  - id: example_llm_systems
+    name: Example LLM systems
+    focus:
+      - retrieval systems
+      - agent workflows
+      - evaluation protocols
+      - long-context behavior
+  - id: example_model_improvement
+    name: Example model improvement
+    focus:
+      - post-training
+      - distillation
+      - data quality
+      - inference-time control
+  - id: example_safety_reliability
+    name: Example safety and reliability
+    focus:
+      - robustness
+      - tool safety
+      - memory safety
+      - evaluation reliability
+
+parking_lot:
+  - id: add_your_direction
+    name: Add your own direction
+    focus:
+      - replace these placeholders with project-specific topics
